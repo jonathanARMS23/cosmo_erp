@@ -10,8 +10,9 @@ agent:
 
 # Modèle LLM
 llm:
-  provider: anthropic
-  model: claude-opus-4-8  # Tier 3 pour le raisonnement complexe
+  provider: nexos
+  api_key: ${NEXOS_API_KEY}
+  model: claude-opus-4-8  # Tier 3 via nexos.ai
   fallback_model: claude-sonnet-4-6
   max_tokens: 4096
   temperature: 0.7
@@ -36,7 +37,7 @@ mcp_servers:
   - name: cosmo-erp
     description: "ERPNext cosmo_erp — Stock, ventes, clients, fournisseurs, rapports"
     transport: http
-    url: http://cosmo-mcp:3100
+    url: http://95.216.187.73:3100
 
 # Skills (workflows réutilisables)
 skills_dir: ./skills/
